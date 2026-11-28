@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V2BOX PANEL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080c0a;
+    color: #fff;
+    font-family: Tahoma, Arial, sans-serif;
+    padding: 20px;
+}
+
+header {
+    background: #111914;
+    border: 1px solid #1b3525;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.logo {
+    color: #39ff88;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #82918a;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.status {
+    color: #39ff88;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 25px 0 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card {
+    background: #111914;
+    border: 1px solid #203b2a;
+    border-radius: 14px;
+    padding: 20px 14px;
+}
+
+.card span {
+    color: #899b90;
+    font-size: 12px;
+}
+
+.card h3 {
+    color: #39ff88;
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+.menu {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    background: #122219;
+    color: #39ff88;
+    border: 1px solid #28583a;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:active {
+    background: #20432d;
+}
+
+.section {
+    background: #111914;
+    border: 1px solid #203b2a;
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 15px;
+}
+
+.section p {
+    color: #a5b2aa;
+    font-size: 13px;
+    line-height: 2.5;
+}
+
+input, select {
+    width: 100%;
+    background: #080c0a;
+    border: 1px solid #28583a;
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-family: inherit;
+}
+
+.green {
+    background: #39ff88;
+    color: #07130b;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+footer {
+    text-align: center;
+    color: #52635a;
+    font-size: 11px;
+    margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">V2BOX PANEL</div>
+    <div class="subtitle">پنل مدیریت اختصاصی</div>
+    <div class="status">● سیستم آزمایشی فعال است</div>
+</header>
+
+<div id="dashboard" class="page active">
+
+    <h2>داشبورد مدیریت</h2>
+
+    <div class="stats">
+        <div class="card">
+            <span>کل کاربران</span>
+            <h3 id="users">12</h3>
+        </div>
+
+        <div class="card">
+            <span>کاربران فعال</span>
+            <h3>8</h3>
+        </div>
+
+        <div class="card">
+            <span>حجم مصرفی</span>
+            <h3>45 GB</h3>
+        </div>
+
+        <div class="card">
+            <span>سرورها</span>
+            <h3>1</h3>
+        </div>
+    </div>
+
+    <h2>مدیریت پنل</h2>
+
+    <div class="menu">
+        <button onclick="showPage('usersPage')">👥 مدیریت کاربران</button>
+        <button onclick="showPage('configPage')">⚙️ ساخت کانفیگ آزمایشی</button>
+        <button onclick="showPage('serverPage')">🌐 وضعیت سرورها</button>
+    </div>
+</div>
+
+<div id="usersPage" class="page">
+
+    <h2>مدیریت کاربران</h2>
+
+    <div class="section">
+        <p>کاربران نمونه پنل</p>
+        <div id="userList">
+            <p>👤 User 001 — فعال</p>
+            <p>👤 User 002 — فعال</p>
+            <p>👤 User 003 — غیرفعال</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>افزودن کاربر آزمایشی</h2>
+        <input id="newUser" placeholder="نام کاربر">
+        <button class="green" onclick="addUser()">افزودن کاربر</button>
+    </div>
+
+    <button onclick="showPage('dashboard')">بازگشت</button>
+</div>
+
+<div id="configPage" class="page">
+
+    <h2>ساخت کانفیگ آزمایشی</h2>
+
+    <div class="section">
+        <p>نام کانفیگ</p>
+        <input id="configName" placeholder="مثلاً Test-01">
+
+        <p>نوع پروتکل</p>
+        <select id="protocol">
+            <option>VLESS</option>
+            <option>VMess</option>
+            <option>Trojan</option>
+        </select>
+
+        <button class="green" onclick="createConfig()">
+            ثبت کانفیگ آزمایشی
+        </button>
+
+        <p id="configResult"></p>
+    </div>
+
+    <button onclick="showPage('dashboard')">بازگشت</button>
+</div>
+
+<div id="serverPage" class="page">
+
+    <h2>وضعیت سرورها</h2>
+
+    <div class="section">
+        <p>سرور شماره ۱</p>
+        <p style="color:#39ff88">● وضعیت نمایشی: فعال</p>
+        <p>نوع: Xray</p>
+        <p>اتصال واقعی: برقرار نشده</p>
+    </div>
+
+    <button onclick="showPage('dashboard')">بازگشت</button>
+</div>
+
+<footer>
+    V2BOX PANEL © 2026
+    <br><br>
+    Demo Version | Black & Neon Green
+</footer>
+
+<script>
+
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+}
+
+function addUser() {
+    const input = document.getElementById('newUser');
+    const name = input.value.trim();
+
+    if (!name) {
+        alert('نام کاربر را وارد کنید');
+        return;
+    }
+
+    const item = document.createElement('p');
+    item.textContent = '👤 ' + name + ' — آزمایشی';
+
+    document.getElementById('userList').appendChild(item);
+
+    document.getElementById('users').textContent =
+        Number(document.getElementById('users').textContent) + 1;
+
+    input.value = '';
+    alert('کاربر آزمایشی اضافه شد');
+}
+
+function createConfig() {
+    const name = document.getElementById('configName').value.trim();
+    const protocol = document.getElementById('protocol').value;
+
+    if (!name) {
+        alert('نام کانفیگ را وارد کنید');
+        return;
+    }
+
+    document.getElementById('configResult').textContent =
+        'کانفیگ آزمایشی ' + name + ' با پروتکل ' +
+        protocol + ' ثبت شد. (بدون اتصال واقعی به سرور)';
+
+}
+
+</script>
+
+</body>
+</html>
